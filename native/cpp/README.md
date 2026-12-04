@@ -45,7 +45,7 @@ export CESSATIO_QEMU_INITRD="$PWD/build/guest-amd64/initramfs.cpio.gz"
 ./build/cessatio-cpp run --adapter qemu --qemu-accel tcg --kill-mode qmp_quit --out-dir results/qemu
 ```
 
-These commands are general examples. The published Kata/QEMU cohort, with 33 scored trials per edition, also waited for the guest bridge route before starting the workload. The `method/kata-qemu-route/method.txt` file in the release evidence archive describes that procedure. Its campaign log and raw receipts are retained by Amberline Analytics.
+These commands are general examples. The published Kata/QEMU cohort, with 33 scored trials per edition, also waited for the guest bridge route before starting the workload. Its campaign log and raw receipts are retained by Amberline Analytics.
 
 On Apple silicon, build the `aarch64` guest and select `--qemu-arch aarch64 --qemu-machine virt --qemu-accel hvf`. The default `auto` checks the native accelerator by starting a paused VM, then falls back to TCG when necessary. Forced hardware modes must pass the initialization probe. Configure Firecracker with a compatible host-native kernel, the C++ initramfs and a dedicated TAP with host address `10.0.2.2/24`. The optional x86 keyboard control waits for the guest’s serial registration message before dispatch.
 

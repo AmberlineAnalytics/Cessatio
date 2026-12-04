@@ -82,7 +82,7 @@ CONTAINER_ENGINE=podman sh scripts/build-guest.sh image
 cessatio-rust run --container-engine podman --oci-runtime crun --out-dir results/podman
 ~~~
 
-These commands are general examples. The published Kata/QEMU cohort, with 33 scored trials per edition, also waited for the guest bridge route before starting the workload. The `method/kata-qemu-route/method.txt` file in the release evidence archive describes that procedure. Its campaign log and raw receipts are retained by Amberline Analytics.
+These commands are general examples. The published Kata/QEMU cohort, with 33 scored trials per edition, also waited for the guest bridge route before starting the workload. Its campaign log and raw receipts are retained by Amberline Analytics.
 
 Other registered OCI runtimes use the same flag. The default image name is localhost/cessatio-rust:0.1.0. CESSATIO_DOCKER_IMAGE selects a different native fixture image. The adapter runs its fixture as UID 65534 with a read-only root and dropped capabilities. For Kata/Firecracker, the cold-bridge option starts a per-trial runc network holder before VM boot. The observer verifies the joined namespace, identifies the host Firecracker process, and records the storage driver. The host needs a Kata-compatible snapshotter, such as devmapper, and a working single-sandbox cgroup configuration.
 

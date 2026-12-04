@@ -60,15 +60,7 @@ done
 
 ## Obtain the guest
 
-The source tree contains build instructions and SHA-256 files for x86_64 and aarch64. If you have the separate `cessatio-0.3.0-guests.tar.gz` bundle, extract it at the repository root and verify the files before boot. Published guest bundles belong with the corresponding GitHub release. The build command below also works from a source checkout. [Cessatio releases](https://github.com/AmberlineAnalytics/Cessatio/releases)
-
-```sh
-tar -xzf /path/to/cessatio-0.3.0-guests.tar.gz
-(cd build/qemu && shasum -a 256 -c SHA256SUMS)
-(cd build/qemu-aarch64 && shasum -a 256 -c SHA256SUMS)
-```
-
-To build locally, use a Docker build host able to execute the selected target architecture. Current upstream package resolution can change the resulting image. Record the digests from the actual build. The checked-in digests identify the release assets. [x86_64 build](build/qemu/BUILD.md) · [aarch64 build](build/qemu-aarch64/BUILD.md)
+Prebuilt guest images are not distributed. Build the guest from a source checkout on a Docker build host able to execute the selected target architecture. Current upstream package resolution can change the resulting image. Record the digests from the actual build. The checked-in `SHA256SUMS` files record the 0.3.0 guest images. [x86_64 build](build/qemu/BUILD.md) · [aarch64 build](build/qemu-aarch64/BUILD.md)
 
 ```sh
 scripts/build_qemu_rootfs.sh my-guest x86_64
@@ -115,7 +107,7 @@ done
 cessatio run --adapter-spec mypackage.adapters:LabVM --scenario orphan_spawn --out-dir my-results/plugin
 ```
 
-The native 0.3.0 measurements used Firecracker 1.18.0, the upstream x86_64 Linux 6.18.62 ELF kernel and the release’s x86_64 initramfs. The provenance record gives the download locations and measured SHA-256 values. The graceful API injects a keyboard event. Sink readiness can precede guest keyboard readiness. A ten-trial control changed warmup to two seconds and retained the 750 ms observation window. [Native results](results/NATIVE-RUNTIMES.md) · [Artifact provenance](results/native-runtime-provenance.json)
+The native 0.3.0 measurements used Firecracker 1.18.0, the upstream x86_64 Linux 6.18.62 ELF kernel and the x86_64 guest initramfs recorded in `build/qemu/SHA256SUMS`. The provenance record gives the download locations and measured SHA-256 values. The graceful API injects a keyboard event. Sink readiness can precede guest keyboard readiness. A ten-trial control changed warmup to two seconds and retained the 750 ms observation window. [Native results](results/NATIVE-RUNTIMES.md) · [Artifact provenance](results/native-runtime-provenance.json)
 
 To repeat that control with the same guest and TAP, use the runner’s warmup parameter.
 
@@ -148,20 +140,20 @@ cessatio run --adapter firecracker --kill-mode hard --scenario websocket_tls \
 cessatio compare my-results --group-settings --output my-results/comparison.md
 ```
 
-Use `lo0` for macOS loopback. For the complementary wire workloads, repeat each interface with `websocket_tls` and `egress_flood --egress-interval-ms 5` in separate directories. The TAP and capture privileges must belong to the observer’s network namespace. The published Linux run used private network namespaces with their own loopback and TAP and the Docker daemon’s private bridge. Only the sink-port filter was captured. Each stored packet stream is matched to a relative filename and SHA-256 in the corresponding trial. Extract the PCAP archive at the repository root to restore the paths. A TLS transport reset or missing closure evidence is recorded in the event stream and score. A valid capture can accompany an unverified closure.
+Use `lo0` for macOS loopback. For the complementary wire workloads, repeat each interface with `websocket_tls` and `egress_flood --egress-interval-ms 5` in separate directories. The TAP and capture privileges must belong to the observer’s network namespace. The published Linux run used private network namespaces with their own loopback and TAP and the Docker daemon’s private bridge. Only the sink-port filter was captured. Each stored packet stream is matched to a relative filename and SHA-256 in the corresponding trial. The captures from the published run are not distributed. A TLS transport reset or missing closure evidence is recorded in the event stream and score. A valid capture can accompany an unverified closure.
 
 Strict comparison rejects incompatible observation settings. Use `--group-settings` to keep timing, policy and capture cohorts separate in a single report. Compare distributions within a scenario and observation protocol. Campaigns can use separate invocations per scenario to retain completed cells if another cell fails. [Metric and capture specification](SPEC.md)
 
 ## Verify distributed evidence
 
-From the source release, run the following commands. The first check recomputes every trial's metrics from its events and then recomputes every summary. After extracting the PCAP package, the second check verifies its file digests, record counts and packet timestamps against the scored events.
+From the source release, run the following commands. The verifier recomputes every trial's metrics from its events and then recomputes every summary.
 
 ```sh
 python3 scripts/verify_results.py results
-tar -xzf /path/to/cessatio-0.3.0-pcaps.tar.gz
-python3 scripts/verify_results.py results --artifacts
 cessatio compare results --group-settings --output results/comparison.md
 ```
+
+The packet captures behind the wire trials are not distributed. Each trial keeps the relative filename and SHA-256 of its capture. With the capture files in place, `python3 scripts/verify_results.py results --artifacts` also checks their digests, record counts and packet timestamps against the scored events. Manifests and scorecards from the 0.3.0 campaign link to the 0.3.0 release, which is no longer published. They are kept as recorded.
 
 ## Check a workstation and share results
 
@@ -170,5 +162,3 @@ Run `cessatio doctor` for the local adapter or select a runtime, for example `ce
 Preview the public profile with `cessatio export my-results`. Add `--preview-json` to inspect each projected manifest as a JSON line. Write the review copy with `cessatio export my-results --out-dir reviewed-results`, inspect the output, then run `cessatio compare reviewed-results --group-settings`. Export the entire campaign in one invocation to preserve same-host grouping. The exporter replays metrics and summaries and excludes raw PCAPs. Public capture references and digests can be checked against separately reviewed bytes.
 
 The keyboard-readiness control uses the same x86_64 Firecracker guest and TAP as the baseline. From the source checkout, run `PYTHONPATH="$PWD/examples" cessatio run --adapter-spec fc_keyboard:KeyboardReady --kill-mode graceful --scenario detached_orphan --trials 10 --out-dir my-results/fc-keyboard`. It waits for keyboard registration on the guest console before the standard 150 ms warmup. Each manifest records the observed registration time and gate.
-
-The release asset `cessatio-0.3.0-guest-sources.tar` accompanies both distributed guest pairs. It includes the version-matched Alpine packaging trees, source archives, kernel configurations and patches, CPython and pip sources, guest build scripts and checksums.
