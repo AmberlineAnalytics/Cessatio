@@ -1,0 +1,20 @@
+name: "Report a benchmark bug"
+description: "Report a reproducible CLI, scorer or observer discrepancy."
+body:
+  - type: markdown
+    attributes:
+      value: "Remove hostnames, personal paths, credentials and unrelated traffic. Report exploitable vulnerabilities privately through SECURITY.md."
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Minimal reproduction"
+      description: "Give the version and smallest command using generic paths."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Expected and observed behavior"
+      description: "Include the error or the observer that disagreed."
+    validations:
+      required: true

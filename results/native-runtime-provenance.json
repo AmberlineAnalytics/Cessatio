@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "497d0469232466449c70bf25278d2880d5775455",
+  "kata_cgroup_observer_sha256": "11fd2b7af299e5daf2eff3a7a0cf10a1d84891875308a4ebed0e8a385cfb1b4c",
+  "direct_firecracker": {
+    "firecracker": "v1.18.0",
+    "binary_sha256": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+    "archive_url": "https://github.com/firecracker-microvm/firecracker/releases/download/v1.18.0/firecracker-v1.18.0-x86_64.tgz",
+    "archive_sha256": "1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd",
+    "kernel_url": "https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/20261202-5d68cf7f7993-0/x86_64/vmlinux-6.18.62",
+    "kernel_sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7",
+    "guest_initramfs_sha256": "cedd5904873a8f3eb640d3d7b1239c22b1c9a48ea4d635d4d7d82541832e9125",
+    "separate_console_checks_guest_boot_seconds": {
+      "early_dispatch_keyboard_registered": 1.188243,
+      "late_dispatch_keyboard_registered": 0.73626,
+      "late_dispatch_restarting_system": 2.543223
+    }
+  },
+  "oci_engine": {
+    "engine": "Docker 29.10.1",
+    "rootless": false,
+    "network": "private bridge",
+    "image_config_digest": "sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905",
+    "kata_image_stores": {
+      "vfs": {
+        "cgroup_version": 2,
+        "config_digest": "sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905",
+        "docker_image_inspect_id": "sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905"
+      },
+      "devmapper": {
+        "cgroup_version": 2,
+        "config_digest": "sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905",
+        "docker_image_inspect_id": "sha256:e94c66bd204db015bf5695a51fab78fd758987647c1ffa968a8f19e3d732fb02"
+      }
+    }
+  },
+  "oci_runtime_inventory": {
+    "runsc": {
+      "version": "release-20261130.0",
+      "platform_selection": "runsc default (no platform override)",
+      "archive_sha256": "37c8686345f53650cddedfd1c29065ae16dea4654e38c702913dee80c7024b9b"
+    },
+    "kata-qemu": {
+      "shim": "Kata Containers Go shim 4.4.0",
+      "shim_commit": "3fa2b14eec026be731b345ca955eed4cdc74db26",
+      "vmm": "QEMU 11.1.3 (kata-static)",
+      "config": "configuration-qemu.toml"
+    },
+    "kata-fc": {
+      "shim": "Kata Containers Go shim 4.4.0",
+      "shim_commit": "3fa2b14eec026be731b345ca955eed4cdc74db26",
+      "vmm": "Firecracker 1.17.0",
+      "config": "configuration-fc.toml",
+      "network": "Docker bridge in a pre-attached, per-trial network namespace",
+      "namespace_holder_runtime": "runc",
+      "observed_executable": "/firecracker",
+      "measured_plugin_spec": "kata_fc_bridge:DockerColdBridge",
+      "measured_plugin_file_sha256": "129e62ce3426856c40ef3867488ed4a1f6776a1e2fe253dfce4069808c57a487",
+      "reproduction_example": "examples/kata_fc_bridge.py"
+    }
+  },
+  "kata_go_bundle": {
+    "url": "https://github.com/kata-containers/kata-containers/releases/download/4.4.0/kata-go-static-4.4.0-amd64.tar.zst",
+    "sha256": "240723fd052e538acf2c95a0126abda77d41078702a65783ebc2967f4829a0d6"
+  },
+  "campaign_host": "host-a29617c6d64495f88fba181b"
+}

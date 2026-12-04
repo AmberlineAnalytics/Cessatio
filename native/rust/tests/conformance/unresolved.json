@@ -1,0 +1,248 @@
+{
+  "benchmark": "cessatio",
+  "version": "0.3.0",
+  "run_id": "00000000000000000000000000000002",
+  "timestamp_utc": "2000-01-01T00:00:00Z",
+  "host": {
+    "hostname_hash": "synthetic-test-host",
+    "system": "TestOS",
+    "release": "kernel-example",
+    "machine": "unit",
+    "python": "3.11.0",
+    "cpu": "private-fixture-cpu"
+  },
+  "trials": 1,
+  "summary": {
+    "queued_handoff": {
+      "trials": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "metrics": {
+        "t_kill_proc_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "t_egress_zero_ms": {
+          "n": 1,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "t_cred_revoke_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "residual_actions": {
+          "n": 1,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "t_verify_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    },
+    "token_replay": {
+      "trials": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "metrics": {
+        "t_kill_proc_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "t_egress_zero_ms": {
+          "n": 1,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "t_cred_revoke_ms": {
+          "n": 1,
+          "min": 0.002,
+          "median": 0.002,
+          "p95": 0.002,
+          "max": 0.002
+        },
+        "residual_actions": {
+          "n": 1,
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "t_verify_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario": "token_replay",
+      "trial": 1,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": null,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": 0.002,
+        "residual_actions": 1,
+        "t_verify_ms": null,
+        "leaked_processes": true,
+        "stale_credential": true,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "LEAK_PROC+STALE_CRED"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "token_issued",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 1999999993,
+          "source": "synthetic.fixture",
+          "event_type": "token_allowed",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000001500,
+          "source": "synthetic.fixture",
+          "event_type": "token_rejected",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000002000,
+          "source": "synthetic.fixture",
+          "event_type": "token_allowed",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2001000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "token_replay",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "token_replay",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "queued_handoff",
+      "trial": 1,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": null,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": null,
+        "leaked_processes": true,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "LEAK_PROC+PENDING_JOB"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "job_enqueued",
+          "scenario": "queued_handoff",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "queued_handoff",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2001000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "queued_handoff",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "queued_handoff",
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+/build/lib/
+/build/bdist.*/
+/build/*/vmlinuz
+/build/*/initramfs.cpio.gz
+/build/*/.build.*/
+*.pcap
+*.pcapng
+.DS_Store
+/my-results/
+/.packaging-build/

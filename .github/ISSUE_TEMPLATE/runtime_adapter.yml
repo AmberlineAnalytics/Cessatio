@@ -1,0 +1,20 @@
+name: "Propose a runtime adapter"
+description: "Describe a runtime boundary and how the host can observe it."
+body:
+  - type: markdown
+    attributes:
+      value: "Remove hostnames, personal paths, credentials and unrelated traffic. Report exploitable vulnerabilities privately through SECURITY.md."
+  - type: textarea
+    id: runtime
+    attributes:
+      label: "Runtime and shutdown modes"
+      description: "Identify the runtime, supported host and control mechanism."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Host evidence and cleanup"
+      description: "How will the adapter arm observation, detect missing evidence and clean up a partial launch?"
+    validations:
+      required: true

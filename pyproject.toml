@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cessatio"
+dynamic = ["version"]
+description = "Measure process, network and delegated-work cessation after runtime shutdown"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Amberline Analytics LLC"}]
+keywords = ["virtualization", "containers", "shutdown", "benchmark", "observability"]
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Benchmark",
+]
+
+[project.urls]
+Repository = "https://github.com/AmberlineAnalytics/Cessatio"
+Documentation = "https://github.com/AmberlineAnalytics/Cessatio/blob/main/SPEC.md"
+Issues = "https://github.com/AmberlineAnalytics/Cessatio/issues"
+
+[project.scripts]
+cessatio = "cessatio.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "cessatio.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["cessatio", "cessatio.*"]
+
+[tool.setuptools.package-data]
+cessatio = ["locks/*.json", "products/README.md"]

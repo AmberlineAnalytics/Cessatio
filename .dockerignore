@@ -1,0 +1,9 @@
+*
+!scripts/
+scripts/*
+!scripts/Guest.Dockerfile
+!scripts/guest-init
+!cessatio/
+cessatio/*
+!cessatio/workloads/
+**/__pycache__/

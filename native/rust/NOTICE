@@ -1,0 +1,7 @@
+Cessatio
+Copyright 2026 Amberline Analytics LLC
+
+Cessatio for Rust uses third-party crates. Their package versions, upstream
+copyright notices and license texts are in THIRD-PARTY-NOTICES.txt.
+Regenerate the file from the locked dependencies with
+cargo run --locked --offline --example dependency-notices.

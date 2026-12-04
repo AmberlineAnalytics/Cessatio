@@ -1,0 +1,11 @@
+include .gitignore .dockerignore CITATION.cff CHANGELOG.md CONTRIBUTING.md REPRODUCIBILITY.md SECURITY.md SPEC.md
+include .github/workflows/tests.yml
+recursive-include build BUILD.md SHA256SUMS
+recursive-include examples *.py
+recursive-include scripts *.py *.sh Guest.Dockerfile guest-init
+recursive-include tests *.py
+recursive-include results *.json *.md *.txt
+global-exclude *.py[cod] .DS_Store *.pcap *.pcapng
+include .github/PULL_REQUEST_TEMPLATE.md
+recursive-include .github/ISSUE_TEMPLATE *.yml
+include PUBLICATION-LICENSE.md LICENSES/CC-BY-4.0.txt

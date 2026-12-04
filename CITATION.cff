@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify your measured runtime, settings and manifest run IDs."
+title: "Cessatio"
+type: software
+authors:
+  - name: "Amberline Analytics LLC"
+version: "0.4.0"
+license: Apache-2.0
+repository-code: "https://github.com/AmberlineAnalytics/Cessatio"

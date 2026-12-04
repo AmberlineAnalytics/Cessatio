@@ -1,0 +1,6 @@
+Cessatio C++
+Copyright 2026 Amberline Analytics LLC
+
+Cessatio is distributed under the Apache License, Version 2.0.
+
+This executable uses nlohmann/json (MIT license). The dependency copyright and permission notice are in licenses/nlohmann-json.txt. The host executable links to the platform's OpenSSL libraries. OpenSSL 3 and newer use the Apache License, Version 2.0.

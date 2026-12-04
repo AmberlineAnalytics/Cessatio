@@ -1,0 +1,28 @@
+FROM alpine:3.23 AS compiler
+RUN apk add --no-cache build-base openssl-dev pkgconf nlohmann-json linux-headers
+WORKDIR /src
+COPY Makefile ./
+COPY src/ src/
+COPY include/ include/
+COPY guest/supervisor.cpp /tmp/supervisor.cpp
+RUN make -j2 JSON_INCLUDE=/usr/include && mkdir /executables && cp build/cessatio-cpp /executables/ && c++ -std=c++17 -O2 -Wall -Wextra /tmp/supervisor.cpp -o /executables/cessatio-guest-init
+
+FROM alpine:3.23 AS fixture
+RUN apk add --no-cache libstdc++ libgcc libssl3 libcrypto3
+COPY --from=compiler /executables/cessatio-cpp /usr/local/bin/cessatio-cpp
+COPY LICENSE NOTICE /usr/share/licenses/cessatio/
+COPY licenses/ /usr/share/licenses/cessatio/dependencies/
+USER 65534:65534
+CMD ["/usr/local/bin/cessatio-cpp", "workload"]
+
+FROM alpine:3.23 AS kernel
+ARG KERNEL_FLAVOR=virt
+RUN apk add --no-cache "linux-$KERNEL_FLAVOR" kmod cpio
+COPY --from=fixture / /guest/
+COPY --from=compiler /executables/cessatio-guest-init /guest/usr/local/sbin/cessatio-guest-init
+COPY guest/init /guest/init
+COPY guest/package.sh guest/kernel.sh /tmp/
+RUN /bin/sh /tmp/package.sh
+
+FROM scratch AS artifacts
+COPY --from=kernel /artifacts/ /

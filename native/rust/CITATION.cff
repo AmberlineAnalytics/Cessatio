@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify your measured runtime, settings and manifest run IDs."
+title: "Cessatio for Rust"
+type: software
+authors:
+  - name: "Amberline Analytics LLC"
+version: "0.2.0"
+license: Apache-2.0
+repository-code: "https://github.com/AmberlineAnalytics/Cessatio"
+url: "https://github.com/AmberlineAnalytics/Cessatio/releases/tag/rust-v0.2.0"

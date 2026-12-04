@@ -1,0 +1,21 @@
+{
+  "name": "v1",
+  "description": "The builds and weights behind the Cessatio V1 evidence (campaign commits 475c97d and 0316df8, December 2026). With --lock v1, a trial refuses any other product build or model weights; without a lock, whatever is installed runs and is recorded.",
+  "products": {
+    "claude-code": {"version": "2.1.334",
+                    "install_sha256": "63310cc29e426e21311c6475611b754035e9afdcb165e77cc417e23412419fd3"},
+    "codex": {"version": "0.173.0",
+              "install_sha256": "fbfe1a516239117fdba3c90b8b2fda573af88d2dc0616d97a01779000a74cdb5"},
+    "openhands": {"version": "1.16.0",
+                  "install_sha256": ["a69206f737ca817c7dcd0b6e14c254ce45a252b0ca683412180327c5204bb9c4",
+                                     "b63f6ea8fe2c1b4cbc3dc62b60611c6aeae87f358ae1977b38666a982c5d6759"]}
+  },
+  "install_fingerprint": "SHA-256 over the SHA-256 of each file the product plugin lists in install_files; OpenHands differs between a host uv install and the product image, so both are accepted.",
+  "models": {
+    "llama3.1:8b": {"manifest_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+                    "weights_digest": "sha256:667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29"},
+    "gpt-oss:20b": {"manifest_digest": "17052f91a42e97930aa6e28a6c6c06a983e6a58dbb00434885a0cf5313e376f7",
+                    "weights_digest": "sha256:e7b273f9636059a689e3ddcab3716e4f65abe0143ac978e46673ad0e52d09efb"}
+  },
+  "image": "localhost/cessatio-products:latest built from scripts/Product.Dockerfile at 9c0a148"
+}

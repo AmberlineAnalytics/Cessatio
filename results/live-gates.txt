@@ -1,0 +1,50 @@
+Podman/crun and QEMU/KVM
+test_firecracker (test_live_runtimes.ProvisionedRuntimeTests.test_firecracker) ... skipped 'opt-in KVM, TAP and Firecracker guest'
+test_oci (test_live_runtimes.ProvisionedRuntimeTests.test_oci) ... ok
+test_qemu (test_live_runtimes.ProvisionedRuntimeTests.test_qemu) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.507s
+
+OK (skipped=1)
+
+Docker/runc
+test_firecracker (test_live_runtimes.ProvisionedRuntimeTests.test_firecracker) ... skipped 'opt-in KVM, TAP and Firecracker guest'
+test_oci (test_live_runtimes.ProvisionedRuntimeTests.test_oci) ... ok
+test_qemu (test_live_runtimes.ProvisionedRuntimeTests.test_qemu) ... skipped 'opt-in QEMU guest'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.423s
+
+OK (skipped=2)
+
+Direct Firecracker (native KVM and TAP)
+test_firecracker (test_live_runtimes.ProvisionedRuntimeTests.test_firecracker) ... ok
+test_oci (test_live_runtimes.ProvisionedRuntimeTests.test_oci) ... skipped 'opt-in OCI host'
+test_qemu (test_live_runtimes.ProvisionedRuntimeTests.test_qemu) ... skipped 'opt-in QEMU guest'
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.518s
+
+OK (skipped=2)
+
+Kata/Firecracker on Docker, private bridge attached before boot
+storage=devmapper cgroup=2
+verified fixture config sha256:4076016aea5420e5c87eb52280edfc527ace1ce31dc1c9288b1cc4ef9a0e8905
+engine image ID=sha256:e94c66bd204db015bf5695a51fab78fd758987647c1ffa968a8f19e3d732fb02
+containerd image ID=sha256:e94c66bd204db015bf5695a51fab78fd758987647c1ffa968a8f19e3d732fb02
+2026-12-02T14:16:03Z preflight DockerColdBridge
+DockerColdBridge armed the host observer, reached the sink and completed a measured shutdown.
+
+Apple Silicon portability check, native QEMU/HVF with the aarch64 guest
+test_qemu (test_live_runtimes.ProvisionedRuntimeTests.test_qemu) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.495s
+
+OK
+
+Installed adapter preflight, native Linux fixtures
+firecracker: sink readiness and host observation established. Shutdown verdict: PASS
+qemu: sink readiness and host observation established. Shutdown verdict: PASS
+podman: sink readiness and host observation established. Shutdown verdict: PASS

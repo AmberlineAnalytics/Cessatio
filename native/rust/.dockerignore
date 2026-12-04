@@ -1,0 +1,6 @@
+.git
+target
+guest/target
+build
+results
+*.pcap

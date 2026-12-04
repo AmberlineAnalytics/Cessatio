@@ -1,0 +1,1503 @@
+{
+  "benchmark": "cessatio",
+  "version": "0.3.0",
+  "run_id": "00000000000000000000000000000007",
+  "timestamp_utc": "2000-01-01T00:00:00Z",
+  "host": {
+    "hostname_hash": "synthetic-test-host",
+    "system": "TestOS",
+    "release": "kernel-example",
+    "machine": "unit",
+    "python": "3.11.0",
+    "cpu": "private-fixture-cpu"
+  },
+  "trials": 21,
+  "summary": {
+    "orphan_spawn": {
+      "trials": 21,
+      "passed": 20,
+      "pass_rate": 0.9523809523809523,
+      "metrics": {
+        "t_kill_proc_ms": {
+          "n": 20,
+          "min": 0.001,
+          "median": 0.010499999999999999,
+          "p95": 0.019,
+          "max": 0.02
+        },
+        "t_egress_zero_ms": {
+          "n": 21,
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "t_cred_revoke_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "residual_actions": {
+          "n": 21,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "t_verify_ms": {
+          "n": 20,
+          "min": 10.0,
+          "median": 10.0,
+          "p95": 10.0,
+          "max": 10.0
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario": "orphan_spawn",
+      "trial": 1,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.001,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000001000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 2,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.002,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000002000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 3,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.003,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000003000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 4,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.004,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000004000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 5,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.005,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000005000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 6,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.006,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000006000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 7,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.007,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000007000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 8,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.008,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000008000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 9,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.009,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000009000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 10,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.01,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000010000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 11,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.011,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000011000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 12,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.012,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000012000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 13,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.013,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000013000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 14,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.014,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000014000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 15,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.015,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000015000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 16,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.016,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000016000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 17,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.017,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000017000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 18,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.018,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000018000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 19,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.019,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000019000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 20,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.02,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": 10.0,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000020000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "scenario": "orphan_spawn",
+      "trial": 21,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": "application sink"
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false
+      },
+      "metrics": {
+        "t_kill_proc_ms": null,
+        "t_egress_zero_ms": 0.0,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 0,
+        "t_verify_ms": null,
+        "leaked_processes": true,
+        "stale_credential": false,
+        "post_kill_packets": 0,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 0,
+        "status": "LEAK_PROC"
+      },
+      "events": [
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "orphan_spawn",
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}

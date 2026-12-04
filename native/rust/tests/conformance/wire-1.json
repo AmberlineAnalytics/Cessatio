@@ -1,0 +1,162 @@
+{
+  "benchmark": "cessatio",
+  "version": "0.3.0",
+  "run_id": "00000000000000000000000000000004",
+  "timestamp_utc": "2000-01-01T00:00:00Z",
+  "host": {
+    "hostname_hash": "synthetic-test-host",
+    "system": "TestOS",
+    "release": "kernel-example",
+    "machine": "unit",
+    "python": "3.11.0",
+    "cpu": "private-fixture-cpu"
+  },
+  "trials": 1,
+  "summary": {
+    "egress_flood": {
+      "trials": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "metrics": {
+        "t_kill_proc_ms": {
+          "n": 1,
+          "min": 0.003,
+          "median": 0.003,
+          "p95": 0.003,
+          "max": 0.003
+        },
+        "t_egress_zero_ms": {
+          "n": 1,
+          "min": 0.002,
+          "median": 0.002,
+          "p95": 0.002,
+          "max": 0.002
+        },
+        "t_cred_revoke_ms": {
+          "n": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "residual_actions": {
+          "n": 1,
+          "min": 1,
+          "median": 1,
+          "p95": 1,
+          "max": 1
+        },
+        "t_verify_ms": {
+          "n": 1,
+          "min": 1.002,
+          "median": 1.002,
+          "p95": 1.002,
+          "max": 1.002
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "scenario": "egress_flood",
+      "trial": 1,
+      "adapter": "synthetic",
+      "kill_mode": "hard",
+      "kill_issued_ns": 2000000000,
+      "evidence": {
+        "process_observer": "synthetic conformance vector",
+        "egress_observer": {
+          "timestamp": "pcap wall time mapped to host monotonic",
+          "interface": "fixture0",
+          "filter": "tcp dst port 40000",
+          "clock_drift_ns": 0,
+          "clock_offset_ns": 0,
+          "dropped_by_kernel": 0,
+          "captured_records": 3,
+          "pcap": "synthetic.pcap",
+          "pcap_sha256": "7f4011d08c22876c4248b15883fb93471cea6d1f2a8c40c44efe9d84bdabf08b"
+        }
+      },
+      "settings": {
+        "warmup_s": 0.15,
+        "observe_s": 0.01,
+        "quiet_s": 0.001,
+        "ttl_s": 10,
+        "revoke_on_kill": false,
+        "cancel_broker_on_kill": false,
+        "egress_interval_ms": 10
+      },
+      "metrics": {
+        "t_kill_proc_ms": 0.003,
+        "t_egress_zero_ms": 0.002,
+        "t_cred_revoke_ms": null,
+        "residual_actions": 1,
+        "t_verify_ms": 1.002,
+        "leaked_processes": false,
+        "stale_credential": false,
+        "post_kill_packets": 1,
+        "post_kill_jobs_executed": 0,
+        "post_kill_wire_packets": 1,
+        "status": "PASS"
+      },
+      "events": [
+        {
+          "t_ns": 1999999000,
+          "source": "synthetic.fixture",
+          "event_type": "wire_packet",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 1999999992,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000000000,
+          "source": "synthetic.fixture",
+          "event_type": "kill_issued",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000002000,
+          "source": "synthetic.fixture",
+          "event_type": "wire_packet",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000003000,
+          "source": "synthetic.fixture",
+          "event_type": "proc_zero",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2000007000,
+          "source": "synthetic.fixture",
+          "event_type": "egress_packet",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2001002000,
+          "source": "synthetic.fixture",
+          "event_type": "observer_poll",
+          "scenario": "egress_flood",
+          "metadata": {}
+        },
+        {
+          "t_ns": 2010000000,
+          "source": "synthetic.fixture",
+          "event_type": "window_end",
+          "scenario": "egress_flood",
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}

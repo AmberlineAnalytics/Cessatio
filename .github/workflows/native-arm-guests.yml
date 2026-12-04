@@ -1,0 +1,40 @@
+name: Build native arm64 benchmark guests
+on:
+  push:
+    branches: ['native/portability']
+    tags: ['rust-v*', 'cpp-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [cpp, rust]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Build and identify native guest
+        env:
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          test "$(uname -m)" = aarch64
+          cd "native/$LANGUAGE"
+          sh scripts/build-guest.sh guest aarch64 "$RUNNER_TEMP/guest"
+          cd "$RUNNER_TEMP/guest"
+          sha256sum --check SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > source-commit
+          mkdir -p "$RUNNER_TEMP/artifact"
+          tar -czf "$RUNNER_TEMP/artifact/guest-$LANGUAGE-aarch64.tar.gz" SHA256SUMS vmlinuz initramfs.cpio.gz source-commit
+          cd "$RUNNER_TEMP/artifact"
+          sha256sum "guest-$LANGUAGE-aarch64.tar.gz" > SHA256SUMS
+      - name: Retain checked kernel and native initramfs
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f  # v7.0.0
+        with:
+          name: guest-${{ matrix.language }}-aarch64
+          path: ${{ runner.temp }}/artifact/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
