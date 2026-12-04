@@ -8,7 +8,7 @@ Amberline Analytics LLC licenses the Cessatio software under the Apache License,
 
 For example, the following credit fits under a table or figure. Replace the version with the one actually used, link the source manifest when available, and describe any edits.
 
-> Source: Amberline Analytics LLC, *Cessatio*, v0.3.0, [benchmark release](https://github.com/AmberlineAnalytics/Cessatio/releases/tag/v0.3.0). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Values rounded for display.
+> Source: Amberline Analytics LLC, *Cessatio*, v0.4.0, [benchmark release](https://github.com/AmberlineAnalytics/Cessatio/releases/tag/v0.4.0). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Values rounded for display.
 
 Individual facts and measurements can be used to the extent they are outside copyright and applicable database rights. When publishing a new run, please cite the benchmark version and identify the runtime, mode, observation settings and manifest run IDs. This citation request also applies when a research venue has its own attribution format.
 
